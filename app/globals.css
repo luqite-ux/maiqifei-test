@@ -1,0 +1,326 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* EVA'S TEMPT Brand Palette */
+  --ivory: #faf7f2;
+  --ivory-dark: #f2ede4;
+  --gold: #b8975a;
+  --gold-light: #d4af71;
+  --gold-pale: #e8d9b8;
+  --coffee: #1a1208;
+  --coffee-mid: #2d2010;
+  --espresso: #0f0a04;
+  --warm-gray: #8a7d6b;
+  --warm-gray-light: #c4b89a;
+  --warm-white: #fffdf9;
+
+  /* Semantic tokens */
+  --background: var(--ivory);
+  --foreground: var(--coffee);
+  --card: var(--warm-white);
+  --card-foreground: var(--coffee);
+  --popover: var(--warm-white);
+  --popover-foreground: var(--coffee);
+  --primary: var(--gold);
+  --primary-foreground: var(--espresso);
+  --secondary: var(--ivory-dark);
+  --secondary-foreground: var(--coffee-mid);
+  --muted: var(--ivory-dark);
+  --muted-foreground: var(--warm-gray);
+  --accent: var(--gold-pale);
+  --accent-foreground: var(--coffee);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #fff;
+  --border: #e0d5c4;
+  --input: #e8dfd0;
+  --ring: var(--gold);
+  --radius: 0.25rem;
+
+  /* Dark section tokens */
+  --dark-bg: var(--coffee);
+  --dark-bg-mid: var(--coffee-mid);
+  --dark-fg: var(--ivory);
+  --dark-muted: var(--warm-gray-light);
+}
+
+.article-prose {
+  color: rgb(45 32 16 / 0.78);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.article-prose h2,
+.article-prose h3 {
+  color: #1a1208;
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 2.5rem 0 1rem;
+}
+
+.article-prose h2 {
+  font-size: 2rem;
+}
+
+.article-prose h3 {
+  font-size: 1.5rem;
+}
+
+.article-prose p,
+.article-prose ul,
+.article-prose ol,
+.article-prose blockquote {
+  margin: 1.25rem 0;
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-left: 1.5rem;
+}
+
+.article-prose a {
+  color: #9a773f;
+  text-decoration: underline;
+}
+
+@theme inline {
+  --font-sans: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* Brand-specific color tokens */
+  --color-ivory: var(--ivory);
+  --color-ivory-dark: var(--ivory-dark);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-coffee: var(--coffee);
+  --color-coffee-mid: var(--coffee-mid);
+  --color-espresso: var(--espresso);
+  --color-warm-gray: var(--warm-gray);
+  --color-warm-gray-light: var(--warm-gray-light);
+  --color-warm-white: var(--warm-white);
+  --color-dark-bg: var(--dark-bg);
+  --color-dark-fg: var(--dark-fg);
+  --color-dark-muted: var(--dark-muted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-sans {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Gold divider line */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* Scroll reveal base */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Product card hover */
+  .product-card-img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card:hover .product-card-img {
+    transform: scale(1.04);
+  }
+
+  /* Glass reflection */
+  .glass-panel {
+    background: rgba(255, 253, 249, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 151, 90, 0.18);
+  }
+
+  /* Gold button */
+  .btn-gold {
+    background-color: var(--gold);
+    color: var(--espresso);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+  .btn-gold:hover {
+    background-color: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* Outline button */
+  .btn-outline-gold {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-outline-gold:hover {
+    background-color: var(--gold);
+    color: var(--espresso);
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--coffee);
+  }
+
+  .section-heading-light {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+
+  /* Long-form article typography */
+  .prose-article h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--coffee);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  .prose-article h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--coffee);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-article p {
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+    color: rgba(26,18,8,0.78);
+  }
+  .prose-article ul,
+  .prose-article ol {
+    margin: 1.25rem 0;
+    padding-left: 1.5rem;
+  }
+  .prose-article li {
+    margin-bottom: 0.5rem;
+    line-height: 1.65;
+  }
+  .prose-article a {
+    color: var(--gold);
+    border-bottom: 1px solid rgba(184,151,90,0.3);
+    transition: border-color 0.2s ease;
+  }
+  .prose-article a:hover {
+    border-color: var(--gold);
+  }
+  .prose-article blockquote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--warm-gray);
+  }
+  .prose-article hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 2.5rem 0;
+    opacity: 0.4;
+  }
+
+  /* Skip to content link */
+  .skip-to-content {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 9999;
+    background: var(--gold);
+    color: var(--espresso);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: top 0.15s ease;
+  }
+  .skip-to-content:focus {
+    top: 1rem;
+  }
+}
