@@ -10,6 +10,8 @@ export type InquiryInput = {
   estimatedQuantity?: string
   targetMarket?: string
   message: string
+  captchaToken: string
+  captchaAnswer: string
 }
 
 export function validateInquiry(

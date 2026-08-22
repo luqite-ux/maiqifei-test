@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { INQUIRY_TYPES } from '@/lib/constants';
 import { submitInquiry } from '@/lib/inquiries';
+import { InquiryCaptchaField } from '@/components/inquiry-captcha-field';
 
 interface InquiryFormProps {
   defaultType?: string;
@@ -31,6 +32,7 @@ export function InquiryForm({
 }: InquiryFormProps) {
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0);
 
   const isLight = variant === 'light';
   const inputBase = `w-full px-4 py-3 text-sm border transition-colors focus:outline-none focus:ring-2 focus:ring-[#b8975a]/40 ${
@@ -63,6 +65,8 @@ export function InquiryForm({
         estimatedQuantity: String(formData.get('quantity') ?? ''),
         targetMarket: String(formData.get('targetMarket') ?? ''),
         message: String(formData.get('message') ?? ''),
+        captchaToken: String(formData.get('captchaToken') ?? ''),
+        captchaAnswer: String(formData.get('captchaAnswer') ?? ''),
       });
       if (!result.ok) throw new Error(result.message);
       form.reset();
@@ -70,6 +74,7 @@ export function InquiryForm({
       onSuccess?.();
     } catch (err) {
       setFormState('error');
+      setCaptchaRefreshKey((key) => key + 1);
       setErrorMessage(err instanceof Error ? err.message : 'An unexpected error occurred.');
     }
   }
@@ -267,6 +272,8 @@ export function InquiryForm({
           {errorMessage}
         </p>
       )}
+
+      <InquiryCaptchaField inputClass={inputBase} labelClass={labelBase} refreshKey={captchaRefreshKey} />
 
       <button
         type="submit"
