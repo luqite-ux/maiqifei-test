@@ -6,7 +6,7 @@ import {
   validateInquiry,
 } from "@/lib/inquiries"
 import { createAdminClient } from "@/lib/supabase/server"
-import { verifyCaptcha } from "@/lib/inquiry-captcha"
+import { createSupabaseCaptchaContextFromEnv, verifyCaptchaSubmission } from "@/lib/inquiry-captcha"
 
 export async function POST(request: Request) {
   let input: InquiryInput
@@ -21,7 +21,12 @@ export async function POST(request: Request) {
 
   const captchaSecret = process.env.CAPTCHA_SECRET?.trim()
   if (!captchaSecret) return NextResponse.json({ ok:false, message:"Verification service is temporarily unavailable." }, { status:503 })
-  const captcha = verifyCaptcha({ secret:captchaSecret, token:input.captchaToken ?? '', answer:input.captchaAnswer ?? '' })
+  let captcha
+  try {
+    captcha = await verifyCaptchaSubmission({ secret: captchaSecret, ...createSupabaseCaptchaContextFromEnv(), scope: input.captchaScope ?? '', token: input.captchaToken ?? '', answer: input.captchaAnswer ?? '' })
+  } catch {
+    return NextResponse.json({ ok:false, message:"Verification service is temporarily unavailable." }, { status:503 })
+  }
   if (!captcha.ok) return NextResponse.json({ ok:false, message:"The verification code is incorrect or expired. Please try again." }, { status:400 })
 
   const validation = validateInquiry(input)

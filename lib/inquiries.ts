@@ -12,6 +12,7 @@ export type InquiryInput = {
   message: string
   captchaToken: string
   captchaAnswer: string
+  captchaScope: string
 }
 
 export function validateInquiry(

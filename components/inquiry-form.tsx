@@ -67,6 +67,7 @@ export function InquiryForm({
         message: String(formData.get('message') ?? ''),
         captchaToken: String(formData.get('captchaToken') ?? ''),
         captchaAnswer: String(formData.get('captchaAnswer') ?? ''),
+        captchaScope: String(formData.get('captchaScope') ?? ''),
       });
       if (!result.ok) throw new Error(result.message);
       form.reset();
@@ -273,7 +274,7 @@ export function InquiryForm({
         </p>
       )}
 
-      <InquiryCaptchaField inputClass={inputBase} labelClass={labelBase} refreshKey={captchaRefreshKey} />
+      <InquiryCaptchaField className="text-[#1a1208]" refreshKey={captchaRefreshKey} />
 
       <button
         type="submit"
